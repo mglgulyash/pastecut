@@ -1,0 +1,1 @@
+{"bin":{"pastecut":"src/cli.js"},"description":"Shrink prompts, hide secrets, save AI credits. Runs locally, no uploads.","keywords":["ai","prompt","tokens","chatgpt","codex","claude","privacy"],"license":"MIT","name":"pastecut","scripts":{"start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"0.1.0"}
