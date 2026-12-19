@@ -8,7 +8,11 @@ Everything runs **locally in your browser or terminal**. Nothing is uploaded. No
 
 ## Try it
 
-Open `index.html` through a local server (ES modules need http):
+**Live demo (no install): https://mglgulyash.github.io/pastecut/**
+
+Sample result: 398 → 53 tokens, 87% saved, 3 secrets hidden.
+
+Or run it locally. Open `index.html` through a local server (ES modules need http):
 
 ```bash
 npm start
