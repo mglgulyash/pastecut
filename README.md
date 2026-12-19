@@ -8,7 +8,9 @@ Everything runs **locally in your browser or terminal**. Nothing is uploaded. No
 
 ## Try it
 
-Open `index.html` through a local server (ES modules need http):
+**Live demo: https://mglgulyash.github.io/pastecut/** — open it, click **Try sample**, done. No install.
+
+Or run it locally through a server (ES modules need http):
 
 ```bash
 npm start
