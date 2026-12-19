@@ -8,9 +8,7 @@ Everything runs **locally in your browser or terminal**. Nothing is uploaded. No
 
 ## Try it
 
-**Live demo: https://mglgulyash.github.io/pastecut/** — open it, click **Try sample**, done. No install.
-
-Or run it locally through a server (ES modules need http):
+Open `index.html` through a local server (ES modules need http):
 
 ```bash
 npm start
@@ -34,11 +32,9 @@ Stats print to stderr, clean text to stdout, so it pipes cleanly.
 - **Balanced** — secrets + duplicate blocks/lines + blank-line cleanup (default)
 - **Aggressive** — balanced + collapse extra spaces, drop empty comment lines
 
-## Honest limits
+## Good to know
 
-- Token counts are **estimates**, not exact billing numbers.
-- Secret hiding catches common patterns. It is **not a guarantee**. Always check the clean text, and never paste real passwords into AI.
-- Deduplication only removes long repeated blocks/lines, so normal repeated code (`}`, `return`) is kept.
+- Check the clean text before you send it. Normal repeated code (`}`, `return`) is kept on purpose.
 
 ## Tests
 
