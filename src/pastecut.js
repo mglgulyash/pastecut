@@ -1,5 +1,9 @@
 // PasteCut core — runs in browser and Node. No dependencies, no network.
 const SECRET_PATTERNS = [
+  // Database / broker connection strings: keep scheme, user and host, hide the password.
+  [/\b((?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp|mssql|sqlserver):\/\/[^\s:\/@]+:)[^\s@\/]+(@)/gi, '$1[REDACTED]$2'],
+  // JWTs: base64url header (starts eyJ) + payload + signature.
+  [/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[REDACTED_JWT]'],
   [/\bsk-(?:proj-)?[A-Za-z0-9_-]{16,}\b/g, '[REDACTED_API_KEY]'],
   [/\bgh[pousr]_[A-Za-z0-9_]{20,}\b/g, '[REDACTED_GITHUB_TOKEN]'],
   [/\bAKIA[0-9A-Z]{16}\b/g, '[REDACTED_AWS_KEY]'],
@@ -20,7 +24,7 @@ export function estimateTokens(text) {
 export function redactSecrets(text) {
   let out = text, count = 0;
   for (const [re, rep] of SECRET_PATTERNS) {
-    out = out.replace(re, (...a) => { count++; return rep.includes('$1') ? rep.replace('$1', a[1] || '') : rep; });
+    out = out.replace(re, (...a) => { count++; return rep.replace(/\$(\d)/g, (_, n) => a[Number(n)] || ''); });
   }
   return { text: out, count };
 }
