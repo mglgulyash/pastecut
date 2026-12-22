@@ -8,6 +8,19 @@ test('hides api keys and passwords', () => {
   assert.ok(!r.text.includes('hunter2secret'));
   assert.ok(r.stats.secrets >= 2);
 });
+test('hides JWTs', () => {
+  const jwt = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+  const r = cleanPrompt(`auth ${jwt} done`);
+  assert.ok(!r.text.includes(jwt));
+  assert.ok(r.text.includes('[REDACTED_JWT]'));
+});
+test('hides connection-string passwords, keeps host', () => {
+  const r = cleanPrompt('db postgres://app:s3cr3tpass@db.example.com:5432/prod and redis://default:hunter2pw@cache.example.com:6379');
+  assert.ok(!r.text.includes('s3cr3tpass'));
+  assert.ok(!r.text.includes('hunter2pw'));
+  assert.ok(r.text.includes('db.example.com'));
+  assert.ok(r.text.includes('cache.example.com'));
+});
 test('removes duplicate long blocks', () => {
   const block = 'This is a very long repeated paragraph about project goals and deadlines and users.';
   const r = cleanPrompt([block, block, block].join('\n\n'));
